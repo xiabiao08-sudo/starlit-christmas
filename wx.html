@@ -53,7 +53,7 @@ dialog.compat[open]{position:fixed;z-index:30;top:50%;left:50%;margin:0;transfor
 <div id="loadingCard"><b>✦</b><br>愿你平安，快乐，自由。<br>愿你永远保有童心。</div><footer><div id="caption" aria-live="polite"></div><button id="start" disabled>星光正在赶来…</button>
 <div id="menu" hidden><button id="world">回小镇</button><button id="gift">拆礼物</button><button id="wish">许下星愿</button><button id="browse">留言墙</button></div><div id="tip">一份会说话的圣诞礼物</div><a id="rescue" href="https://xiabiao08-sudo.github.io/starlit-christmas/?v=letters" hidden>加载太慢？打开备用入口</a></footer><div id="bar"></div>
 <button id="openGift" hidden>拆开特别配送</button><article id="letter" hidden><small>Special Delivery</small><p id="note"></p><div id="from"></div><button id="leave">收好这封信</button></article><dialog aria-labelledby="message"><p id="message"></p><section id="paperFields" hidden><textarea required maxlength="60" placeholder="写下心愿，或给陌生人留一句话……" aria-label="心愿"></textarea><label>署名<input id="nick" required maxlength="12" autocomplete="off" placeholder="写下昵称" aria-label="署名昵称"></label><span id="feedback" aria-live="polite"></span></section><label id="share" hidden><input type="checkbox" checked>将昵称和心愿公开放入大家的礼物池<br>长期保留，所有人可查看或随机抽到。请勿填写联系方式。</label><button id="close">收起</button><button id="send">公开寄出</button></dialog><div id="flightLabel" hidden></div>
-<dialog id="wall"><h2>星光留言墙</h2><small>署名来自访客，无署名的是预置短笺</small><p id="sync" role="status"></p><section id="cards" aria-live="polite"></section><button id="older">更早的信</button><button id="writeNow">我也想写</button><button id="done">收起</button></dialog><audio preload="none" src="voice.mp3"></audio></main>
+<dialog id="wall"><h2>星光留言墙</h2><small>带日期的是访客留言，✦ 标记的是故事角色来信</small><p id="sync" role="status"></p><section id="cards" aria-live="polite"></section><button id="older">更早的信</button><button id="writeNow">我也想写</button><button id="done">收起</button></dialog><audio preload="none" src="voice.mp3"></audio></main>
 <script>
 var rescue=document.getElementById('rescue')
 if(location.hostname==='xiabiao08-sudo.github.io')rescue.href='https://starlit-christmas-52.dressybeach65.chatgpt.site/'
@@ -104,7 +104,7 @@ function change(n){resetView();goal=n;$('#world').textContent=n?'回小镇':'去
 start.onclick=play;back.onclick=()=>phase==='wish'?finishWish():phase==='delivery'?jump():phase==='film'?end():play()
 $('#sound').onclick=()=>{if(silent&&phase==='film'){silent=false;a.muted=false;startVoice()}else a.muted=!a.muted;unlockMusic();$('#sound').textContent=a.muted?'静音':'声音开'}
 $('#world').onclick=()=>change(2-goal)
-const letters=["今天下班时，天边有一朵粉色的云。分你一半，剩下那半我带回家了。","我替你问过松鼠了，冬天可以多睡一会儿。它还批了个章。","希望明年再听到那首歌时，我已经可以笑着把它唱完。","想和爸妈拍一张新的全家福。这次我要把相机架好，自己也跑进画面里。","许个小愿望，今晚煮的汤圆一个也别破。尤其是黑芝麻的那颗。","写到这里，窗外刚好有一辆车经过。你那边的夜晚是什么声音？","给准备考试的你，明天翻开卷子，第一题恰好是昨晚弄懂的那道。","今年最勇敢的事，是一个人去看了喜欢的乐队。散场时交到了两个朋友！","我想念高中放学那段路。书包很沉，夕阳很大，话怎么也说不完。","如果今天没人问你，那我来问。晚饭吃得好吗？有没有吃到喜欢的菜？","包裹里有一小块森林。睡前打开，可以听见松针上的雪簌簌落下来。","等我回家，咱们去吃那家开到凌晨的火锅。靠窗的位置，还是老规矩。","希望我喜欢的人也能抽到这封信。暗号是周三、蓝伞和最后一班地铁。","阳台上第一颗番茄红了！种了三个月，终于轮到我向它炫耀一下耐心了。","把今天最软的那片云缝进枕头里了。祝你今晚的梦有个好开头。","明年想去海边住两天。不赶日出，睡到自然醒再去捡贝壳。","有些话我练习了好多遍，最后只发出去一句“到家了吗”。你懂的吧。","这封信里藏了一张免洗碗券。能不能用，要看今晚谁做饭。","愿明年春天，我亲手种下的那棵小树和我都能长高一点。","路灯亮了才看清，原来雪已经下了这么久。真想叫你也来窗边看看。","刚买的糖炒栗子烫得左右手来回倒。忽然觉得，冬天也有冬天的好。","希望下一次说“有空聚聚”的时候，我们能顺手把日期也定下来。","今天爬山，半路就坐下吃橘子了。那里的风景也很好。","猫终于肯趴在我膝盖上了。现在腿麻了，水也凉了，但我很幸福。","送你一个晴朗的星期六。床单晒得暖烘烘，手机里没有一条催你的消息。","刚刚在公交车上给一个小朋友让了座。他下车前特意回头跟我挥了手。","我决定把攒了好久的漂亮贴纸用掉。今天的日记也值得贴一颗星。","希望你也有个可以说“我今天有点累”的人，哪怕说完就靠着睡着了。","小时候放进水沟的那艘纸船，会不会已经开到你那边了？","愿明年第一次收到的好消息，是那封等了很久的录取通知。","今晚尝试烤饼干，星星烤成了海星。圣诞节快乐，顺便祝海洋也快乐。","翻旧相册才发现，最喜欢的一张照片糊得厉害。那天我们笑得手都在抖。","明天想给外婆打个视频电话，问问她那盆水仙开了几朵。","从木星寄到这里有点远。如果你春天才拆开，那就祝你春天快乐。","今年学会了包饺子。第一个很丑，妈妈偏要把它摆在最中间。","看到这里，眼睛离屏幕远一点，肩膀放下来。好啦，继续拆礼物吧。","冬天偷偷许个夏天的愿望。西瓜要冰，蝉声要响，你也要在。","想开一家很晚才打烊的书店，门口挂着“等人也可以进来坐坐”。","祝你下一次拆盲盒，一发就中最想要的那只。我的好运借你一天！","我常去喂的那只小橘今天戴上了新项圈。看来今年冬天，它有家了。","明年想把自行车修好，沿着河一直骑，看看那条路到底通到哪里。","今天鼓起勇气跟老板说了不加葱。虽然听起来很小，我还是想庆祝一下。","如果你也正在等一场雪，我把我这边的第一片送给你。","我希望以后搬家的时候，能有一扇朝东的窗，早上被阳光轻轻叫醒。","给今天过生日的人多点一支蜡烛。圣诞愿望和生日愿望，你都可以许。","那束花已经干了，我把最好看的一朵夹进书里。某一页还留着去年的春天。","祝你明天的实验顺顺利利，重复三次，三次都漂亮。然后早点回去吃饭。","这里是深夜点歌台。下一首留给那个戴着耳机，独自走了很远的人。","今年去了陌生的城市。今天面馆阿姨问我“还是老样子吗”，我突然很开心。","冰箱里还有最后一支雪糕。冬天开着暖气吃掉它，是我今晚的大计划。","愿每个在路上过节的人，都能赶上末班车，也有人记得给你留门。","一年有五十二个星期。等下一个圣诞节，我们再来这里交换这一年的好消息，好吗？"].map(msg=>({msg,seed:true}))
+const letters=[["小满","今天下班时，天边有一朵粉色的云。分你一半，剩下那半我带回家了。"],["松果队长","我替你问过松鼠了，冬天可以多睡一会儿。它还批了个章。"],["阿梨","希望明年再听到那首歌时，我已经可以笑着把它唱完。"],["北纬三十度","想和爸妈拍一张新的全家福。这次我要把相机架好，自己也跑进画面里。"],["汤圆七号","许个小愿望，今晚煮的汤圆一个也别破。尤其是黑芝麻的那颗。"],["一页风","写到这里，窗外刚好有一辆车经过。你那边的夜晚是什么声音？"],["冬青","给准备考试的你，明天翻开卷子，第一题恰好是昨晚弄懂的那道。"],["白桃汽水","今年最勇敢的事，是一个人去看了喜欢的乐队。散场时交到了两个朋友！"],["木棉同学","我想念高中放学那段路。书包很沉，夕阳很大，话怎么也说不完。"],["橘灯","如果今天没人问你，那我来问。晚饭吃得好吗？有没有吃到喜欢的菜？"],["小鹿慢递","包裹里有一小块森林。睡前打开，可以听见松针上的雪簌簌落下来。"],["山城晚班车","等我回家，咱们去吃那家开到凌晨的火锅。靠窗的位置，还是老规矩。"],["半糖乌龙","希望我喜欢的人也能抽到这封信。暗号是周三、蓝伞和最后一班地铁。"],["野生番茄","阳台上第一颗番茄红了！种了三个月，终于轮到我向它炫耀一下耐心了。"],["云朵裁缝","把今天最软的那片云缝进枕头里了。祝你今晚的梦有个好开头。"],["小屿","明年想去海边住两天。不赶日出，睡到自然醒再去捡贝壳。"],["迟到的月亮","有些话我练习了好多遍，最后只发出去一句“到家了吗”。你懂的吧。"],["阿布的口袋","这封信里藏了一张免洗碗券。能不能用，要看今晚谁做饭。"],["青禾","愿明年春天，我亲手种下的那棵小树和我都能长高一点。"],["长街听雪","路灯亮了才看清，原来雪已经下了这么久。真想叫你也来窗边看看。"],["栗子壳","刚买的糖炒栗子烫得左右手来回倒。忽然觉得，冬天也有冬天的好。"],["向南的燕子","希望下一次说“有空聚聚”的时候，我们能顺手把日期也定下来。"],["远山来客","今天爬山，半路就坐下吃橘子了。那里的风景也很好。"],["芝麻糊糊","猫终于肯趴在我膝盖上了。现在腿麻了，水也凉了，但我很幸福。"],["晴天收集员","送你一个晴朗的星期六。床单晒得暖烘烘，手机里没有一条催你的消息。"],["晚风第六站","刚刚在公交车上给一个小朋友让了座。他下车前特意回头跟我挥了手。"],["柚子皮","我决定把攒了好久的漂亮贴纸用掉。今天的日记也值得贴一颗星。"],["一只小熊","希望你也有个可以说“我今天有点累”的人，哪怕说完就靠着睡着了。"],["纸船船长","小时候放进水沟的那艘纸船，会不会已经开到你那边了？"],["阿澈","愿明年第一次收到的好消息，是那封等了很久的录取通知。"],["奶油蘑菇","今晚尝试烤饼干，星星烤成了海星。圣诞节快乐，顺便祝海洋也快乐。"],["拾光的人","翻旧相册才发现，最喜欢的一张照片糊得厉害。那天我们笑得手都在抖。"],["风铃草","明天想给外婆打个视频电话，问问她那盆水仙开了几朵。"],["木星邮差","从木星寄到这里有点远。如果你春天才拆开，那就祝你春天快乐。"],["豆沙包","今年学会了包饺子。第一个很丑，妈妈偏要把它摆在最中间。"],["一杯温水","看到这里，眼睛离屏幕远一点，肩膀放下来。好啦，继续拆礼物吧。"],["夏末","冬天偷偷许个夏天的愿望。西瓜要冰，蝉声要响，你也要在。"],["星野小站","想开一家很晚才打烊的书店，门口挂着“等人也可以进来坐坐”。"],["草莓牛乳","祝你下一次拆盲盒，一发就中最想要的那只。我的好运借你一天！"],["河岸的猫","我常去喂的那只小橘今天戴上了新项圈。看来今年冬天，它有家了。"],["初一","明年想把自行车修好，沿着河一直骑，看看那条路到底通到哪里。"],["不加葱","今天鼓起勇气跟老板说了不加葱。虽然听起来很小，我还是想庆祝一下。"],["星星落袋","如果你也正在等一场雪，我把我这边的第一片送给你。"],["月白","我希望以后搬家的时候，能有一扇朝东的窗，早上被阳光轻轻叫醒。"],["小松饼","给今天过生日的人多点一支蜡烛。圣诞愿望和生日愿望，你都可以许。"],["山茶信笺","那束花已经干了，我把最好看的一朵夹进书里。某一页还留着去年的春天。"],["小北同桌","祝你明天的实验顺顺利利，重复三次，三次都漂亮。然后早点回去吃饭。"],["蓝鲸电台","这里是深夜点歌台。下一首留给那个戴着耳机，独自走了很远的人。"],["蒲公英","今年去了陌生的城市。今天面馆阿姨问我“还是老样子吗”，我突然很开心。"],["雪糕刺客的朋友","冰箱里还有最后一支雪糕。冬天开着暖气吃掉它，是我今晚的大计划。"],["灯塔守夜人","愿每个在路上过节的人，都能赶上末班车，也有人记得给你留门。"],["第五十二颗星","一年有五十二个星期。等下一个圣诞节，我们再来这里交换这一年的好消息，好吗？"]].map(([author,msg])=>({author,msg,seed:true}))
 const nick=$('#nick'),send=$('#send'),share=$('#share input'),flightLabel=$('#flightLabel')
 let wishTime=0,signed=null
 const meaningful=x=>x.replace(/[\s\u00ad\u200b-\u200f\u202a-\u202e\u2060-\u206f\u3164\u2800\uffa0\ufeff]/g,'').length>0
@@ -119,7 +119,7 @@ function openBox(isWish){if(isWish)prepareSky();
  share.checked=true;input.value=nick.value=''
  $('#message').textContent=isWish?'许愿 · 留言':'正在拆一封来信…'
  validateWish();dia.showModal();if(isWish)input.focus()
- else {let token=++requestNo;chooseGift().then(m=>{if(token===requestNo&&dia.open&&send.hidden)$('#message').textContent=m.seed?'预置短笺\n\n'+m.msg:m.msg+'\n\n—— '+m.author})}
+ else {let token=++requestNo;chooseGift().then(m=>{if(token===requestNo&&dia.open&&send.hidden)$('#message').textContent=(m.seed?'✦ 故事来信\n\n':'')+m.msg+'\n\n—— '+m.author})}
 }
 $('#gift').onclick=drawGift;$('#wish').onclick=()=>openBox(true);$('#close').onclick=()=>dia.close()
 input.oninput=nick.oninput=share.onchange=validateWish
@@ -304,7 +304,7 @@ const syncLine=$('#sync')
 function card(row){
  const el=document.createElement('article'),by=document.createElement('small')
  el.textContent=row.msg
- by.textContent=row.seed?'预置短笺':'—— '+row.author+(row.sent?'  ·  '+new Date(row.sent).toLocaleDateString('zh-CN'):'')
+ by.textContent=(row.seed?'✦  ':'')+'—— '+row.author+(row.sent?'  ·  '+new Date(row.sent).toLocaleDateString('zh-CN'):'')
  el.append(by);return el
 }
 function appendLetters(){
@@ -328,7 +328,7 @@ async function loadWall(){
   cloudMore=rows.length===15;syncLine.textContent=''
  }catch{
   if(token!==wallId)return
-  syncLine.textContent='暂时连不上留言墙，先看看这些短笺吧。'
+  syncLine.textContent='暂时连不上留言墙，先看看故事来信吧。'
   cloudMore=true
  }finally{
   if(token===wallId){older.disabled=false;refreshButton();if(syncLine.textContent)older.textContent='重试收信'}
@@ -349,12 +349,12 @@ function delivery(test){prepareSky();
  unlockMusic()
  preview=test;previous=phase;phase='delivery';stage='flight';epoch=performance.now();voiceAt=-1;resetView()
  menu.hidden=tip.hidden=start.hidden=title.hidden=special.hidden=true;cap.textContent='';cap.style.opacity=1;back.hidden=false;back.textContent='跳过';letter.hidden=openGift.hidden=true
- if(!test){origin=receipt=""}else{origin='';receipt='今晚，雪橇多绕了一点路。因为有一份礼物，我想亲手送到你这里。\n\n愿你长大以后，依然会为一场雪开心。'}
+ if(!test){origin=receipt=""}else{origin='雪夜送信人';$('#letter small').textContent='✦ 故事来信';receipt='今晚，雪橇多绕了一点路。因为有一份礼物，我想亲手送到你这里。\n\n愿你长大以后，依然会为一场雪开心。'}
 }
 special.onclick=()=>delivery(true)
 function arrive(){stage='landed';$('#bar').style.width='0';back.textContent='返回';openGift.hidden=false;cap.textContent='';openGift.focus({preventScroll:true})}
 function unbox(){if(stage!=='landed')return;if(!preview){
- const token=++requestNo;receipt='';chooseGift().then(m=>{if(token===requestNo&&phase==='delivery'){origin=m.seed?'':m.author;receipt=m.msg}})
+ const token=++requestNo;receipt='';chooseGift().then(m=>{if(token===requestNo&&phase==='delivery'){origin=m.author;receipt=m.msg;$('#letter small').textContent=m.seed?'✦ 故事来信':'Special Delivery'}})
  }stage='open';epoch=performance.now();openGift.hidden=true}
 openGift.onclick=unbox
 function farewell(){letter.hidden=true;stage='bye';epoch=performance.now();back.textContent='返回'}
@@ -449,7 +449,7 @@ function deliveryFrame(now){
  if(stage==='landed'||(stage==='flight'&&q>16)){ctx.fillStyle='#ffe7b7';ctx.textAlign='center';ctx.font='italic '+W*.058+'px Georgia';ctx.fillText('Special Delivery',W/2,H*.39)}
  if(stage==='open'){
  for(let [d,b,f] of points.slice(0,160))dot(x+Math.sin(b)*d*W*.6*v,y-W*(.22+v*f*.85),'#ffe59d',1+f,1-v*.64)
- if(v>1.35&&receipt){stage='read';letter.hidden=false;$('#note').textContent=receipt;$('#from').textContent=origin?'—— '+origin:'预置短笺';leave.focus({preventScroll:true})}
+ if(v>1.35&&receipt){stage='read';letter.hidden=false;$('#note').textContent=receipt;$('#from').textContent='—— '+origin;leave.focus({preventScroll:true})}
  }
  }
  }
